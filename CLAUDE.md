@@ -20,10 +20,11 @@ transpiles `src/lib` for Node tests (so `src/lib` imports are relative, no `@/`)
   reads them through vue-i18n; the worker (right-click menu) and the area picker through `src/lib/tr.ts`. Settings → Display
   picks language and theme; `src/lib/display.ts` keeps them in localStorage `hoppy.display` for `public/theme.js` (before
   first paint), the language also in `settings.language`. A new string goes into all four, `tests/i18n.test.cjs` checks.
-- Mascot: a green toad with a dark-green headband, still. `public/mascot/hoppy.svg` is a flat redraw from the description of
-  the artist's picture; `src/lib/mascot.ts` names the file the panel shows, `npm run icons` (`scripts/make-icons.cjs`)
-  makes `public/icons/*.png` from `public/mascot/hoppy.png` when it exists (the artist's original), else from the SVG.
-  To swap in the original: put it at `public/mascot/hoppy.png`, set `MASCOT` to it, run `npm run icons`.
+- Mascot: a green toad with a dark-green headband. The artist's 512 px GIFs are converted to 160 px lossy WebP clips in
+  `public/mascot/` (`img2webp -lossy -q 85 -d 40`, first frame = last frame = the resting face; `still.webp` is that face);
+  `HoppyMascot.vue` chains them at random (still under reduced motion), `src/lib/mascot.ts` holds the lengths that
+  `tests/mascot.test.cjs` checks against the files. Toolbar icons `public/icons/*.png` come from the artist's small icon via
+  `npm run icons -- "<path>"`. The originals (`../Hoppy images/`) are never modified or copied whole into the repo.
 
 ## Rules
 

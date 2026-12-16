@@ -39,8 +39,7 @@ git diff --cached | grep -nE '(sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|AIz
 - Any hit → `git restore --staged <file>` for it, and tell the user. If it is a real secret in a source file, stop and
   ask before going on. Verify a hit before raising an alarm.
 - Also look for files that look accidental: big binaries, **screenshots and `.png` files other than `public/icons/*.png`**,
-  scratch scripts, the artist's originals. Only `public/icons/*.png`, `public/mascot/hoppy.svg` (and `hoppy.png` once the
-  original is added on purpose) belong. Unstage anything else and say so.
+  scratch scripts, the artist's originals. Only `public/icons/*.png` and `public/mascot/*.webp` (the converted clips) belong. Unstage anything else and say so.
 
 ## 3. Checks (all must pass)
 

@@ -1,6 +1,16 @@
 /**
- * Hoppy, a green toad with a dark-green headband, still for now. `hoppy.svg` is a flat redraw from a description of the artist's
- * picture: to use the original, put it at `public/mascot/hoppy.png`, point this at it and run `npm run icons` (the toolbar icons
- * are made from the same source). `tests/mascot.test.cjs` checks the file exists.
+ * Hoppy's clips (`public/mascot/*.webp`, 160 px lossy animated WebP made with `img2webp -lossy -q 85` from the artist's 512 px
+ * GIFs, 25 fps): each starts and ends on the same resting face, so one can follow another unseen. Lengths in milliseconds;
+ * `tests/mascot.test.cjs` checks them against the files. `still.webp` is the resting face, for reduced motion.
  */
-export const MASCOT = '/mascot/hoppy.svg'
+export const CLIPS = { blink: 2600, look: 2400, curious: 4000 } as const
+export type ClipName = keyof typeof CLIPS
+export const CLIP_NAMES = Object.keys(CLIPS) as ClipName[]
+export const STILL = '/mascot/still.webp'
+export const clipUrl = (name: ClipName): string => `/mascot/${name}.webp`
+
+/** The next clip: any other than the last one */
+export function nextClip(last?: ClipName, random: () => number = Math.random): ClipName {
+  const others = CLIP_NAMES.filter((c) => c !== last)
+  return others[Math.min(others.length - 1, Math.floor(random() * others.length))]!
+}

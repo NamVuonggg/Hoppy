@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/mascot/hoppy.svg" alt="Hoppy, the mascot: a green toad with a dark-green headband" width="128">
+<img src="public/mascot/blink.webp" alt="Hoppy, the mascot: a green toad with a dark-green headband" width="128">
 
 # Hoppy
 
@@ -72,7 +72,7 @@ right-click menu need none: pressing them is the permission, for that page).
 npm run dev          # vite build --watch (reload the extension in chrome://extensions after a change)
 npm run typecheck
 npm test             # Node tests (~1 s); the browser tests run too when Playwright and a full Chromium are set up
-npm run icons        # rebuild public/icons/*.png from public/mascot/hoppy.png (or hoppy.svg)
+npm run icons -- "<the artist's small icon.png>"   # rebuild public/icons/*.png
 ```
 
 The browser tests drive a real Chromium with the extension loaded, a fake page, and check the pixels of the screenshots
