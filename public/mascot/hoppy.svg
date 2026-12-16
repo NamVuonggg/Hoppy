@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Hoppy: a flat green toad with a dark-green headband. 512x512, transparent, no outlines or shading.
+       A stand-in drawn from Nam's description of the artist's picture: replace it with the original (hoppy.png) when it is to hand,
+       then `npm run icons` rebuilds the toolbar icons. -->
+  <defs>
+    <path id="body" d="M256 110C360 110 440 160 462 260C480 340 472 430 402 465C342 492 170 492 110 465C40 430 32 340 50 260C72 160 152 110 256 110Z"/>
+    <clipPath id="clip"><use href="#body"/></clipPath>
+  </defs>
+  <!-- feet -->
+  <ellipse cx="118" cy="478" rx="48" ry="26" fill="#84D957"/>
+  <ellipse cx="394" cy="478" rx="48" ry="26" fill="#84D957"/>
+  <!-- eye bumps -->
+  <circle cx="165" cy="114" r="54" fill="#84D957"/>
+  <circle cx="347" cy="114" r="54" fill="#84D957"/>
+  <!-- head-body -->
+  <use href="#body" fill="#84D957"/>
+  <g clip-path="url(#clip)">
+    <!-- belly -->
+    <path d="M148 490A108 92 0 0 1 364 490Z" fill="#C8F590"/>
+    <!-- headband, curved with the head -->
+    <path d="M0 196Q256 244 512 196L512 260Q256 308 0 260Z" fill="#219A6E"/>
+  </g>
+  <!-- eyes -->
+  <rect x="173" y="316" width="26" height="62" rx="13" fill="#0A0A0A"/>
+  <rect x="313" y="316" width="26" height="62" rx="13" fill="#0A0A0A"/>
+</svg>

@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "Hoppy",
+  "short_name": "Hoppy",
+  "description": "Take a screenshot of the page, keep it in the side panel, mark it up with a red box or a highlight, and drag it into a chat or an upload box.",
+  "version": "0.1.0",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_title": "Hoppy",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "scripting",
+    "activeTab",
+    "contextMenus",
+    "clipboardRead"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "commands": {
+    "capture-area": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Capture an area of the page into Hoppy"
+    },
+    "capture-visible": {
+      "description": "Capture the visible part of the page into Hoppy"
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  },
+  "minimum_chrome_version": "116",
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  }
+}
