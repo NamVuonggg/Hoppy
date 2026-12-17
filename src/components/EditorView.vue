@@ -7,6 +7,7 @@ import ConfirmDialog from '@/components/ConfirmDialog.vue'
 import IconButton from '@/components/IconButton.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
+import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
 import { COLORS, DEFAULT_COLOR, LEVELS, TOOLS, Marks, displayScale, fontSize, isTiny, lineWidth, rectBetween, render, type Level, type Point, type Shape, type Tool } from '@/lib/annotate'
 import { decode, thumbnail } from '@/lib/image'
 import { updateShot, type Shot } from '@/lib/shots'
@@ -181,20 +182,22 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       </div>
       <div v-if="tool !== 'blur'" class="flex flex-wrap items-center gap-x-4 gap-y-2">
         <div class="flex items-center gap-1.5" role="radiogroup" :aria-label="t('editor.title')">
-          <button
-            v-for="c in COLORS"
-            :key="c"
-            type="button"
-            role="radio"
-            :aria-checked="color === c"
-            :aria-label="t(`editor.colors.${COLOR_NAMES[c]}`)"
-            :title="t(`editor.colors.${COLOR_NAMES[c]}`)"
-            class="grid size-6 place-items-center rounded-full border outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-            :class="color === c ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''"
-            :style="{ backgroundColor: c }"
-            :data-color="c"
-            @click="color = c"
-          />
+          <Tooltip v-for="c in COLORS" :key="c">
+            <TooltipTrigger as-child>
+              <button
+                type="button"
+                role="radio"
+                :aria-checked="color === c"
+                :aria-label="t(`editor.colors.${COLOR_NAMES[c]}`)"
+                class="grid size-6 place-items-center rounded-full border outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                :class="color === c ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : ''"
+                :style="{ backgroundColor: c }"
+                :data-color="c"
+                @click="color = c"
+              />
+            </TooltipTrigger>
+            <TooltipContent>{{ t(`editor.colors.${COLOR_NAMES[c]}`) }}</TooltipContent>
+          </Tooltip>
         </div>
         <div v-if="tool !== 'highlight'" class="flex items-center gap-1" role="radiogroup" :aria-label="t('editor.size')">
           <Button v-for="l in LEVELS" :key="l" size="xs" :variant="level === l ? 'secondary' : 'ghost'" role="radio" :aria-checked="level === l" :class="level === l ? 'ring-1 ring-primary/60' : ''" :data-level="l" @click="level = l">{{ t(`editor.sizes.${l}`) }}</Button>

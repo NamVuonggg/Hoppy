@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { toast } from 'vue-sonner'
 import BIcon from '@/components/BIcon.vue'
 import HoppyMascot from '@/components/HoppyMascot.vue'
+import IconButton from '@/components/IconButton.vue'
 import ShotCard from '@/components/ShotCard.vue'
 import { Button } from '@/components/ui/button'
 import { markSeen, newClipboardImage, readClipboardImage } from '@/lib/clipboard'
@@ -112,7 +113,7 @@ onBeforeUnmount(() => {
       <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] gap-2">
         <Button class="h-auto min-h-8 py-1.5 leading-tight whitespace-normal" :disabled="busy !== null" data-capture="area" @click="capture('area')"><BIcon name="crop" />{{ t('gallery.area') }}</Button>
         <Button variant="secondary" class="h-auto min-h-8 py-1.5 leading-tight whitespace-normal" :disabled="busy !== null" data-capture="visible" @click="capture('visible')"><BIcon name="window" />{{ t('gallery.visible') }}</Button>
-        <Button variant="outline" size="icon" class="h-auto min-h-8" :aria-label="t('gallery.paste')" :title="t('gallery.paste')" data-paste @click="pasteButton"><BIcon name="clipboard" /></Button>
+        <IconButton icon="clipboard" variant="outline" size="icon" class="h-auto min-h-8" :label="t('gallery.paste')" data-paste @click="pasteButton" />
       </div>
       <p class="flex flex-wrap items-center gap-x-1.5 text-xs text-muted-foreground" data-shortcut>
         <template v-if="keys">

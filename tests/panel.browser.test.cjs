@@ -123,6 +123,24 @@ test('the panel: list, adding, dragging out, editing, settings', { skip: skipRea
     await page.locator('[data-drop-overlay]').waitFor({ state: 'detached' })
   })
 
+  /** Hovering a control shows its name in a tooltip (not just a title the browser may never show) */
+  const tip = async (selector, text) => {
+    await page.locator(selector).first().hover()
+    await page.locator('[data-slot="tooltip-content"]').filter({ hasText: text }).first().waitFor({ timeout: 5000 })
+    await page.mouse.move(0, 0)
+    await page.locator('[data-slot="tooltip-content"]').first().waitFor({ state: 'detached', timeout: 5000 })
+  }
+
+  await t.test('every icon-only button in the list has a tooltip: paste, copy, save, delete, settings', async () => {
+    assert.ok(await count() >= 1, 'a screenshot to look at')
+    await tip('[data-paste]', 'Paste')
+    await tip('[data-act="copy"]', 'Copy')
+    await tip('[data-act="save"]', 'Save')
+    await tip('[data-act="delete"]', 'Delete')
+    await tip('[data-open-settings]', 'Settings')
+    await photo('card-tooltip')
+  })
+
   await t.test('dragging a screenshot out carries the whole picture as a PNG file (and a download for the desktop); dropping it back on the panel adds nothing', async () => {
     const [first] = await allShots(worker)
     const result = await page.evaluate(() => {
@@ -396,6 +414,14 @@ test('the panel: list, adding, dragging out, editing, settings', { skip: skipRea
     const [first, second] = await pixels(worker, shotId, [[60, 100], [330, 50]])
     assert.ok(near(first, WHITE), 'the first box was undone for good')
     assert.ok(near(second, RED), 'the box drawn after the undo is there')
+  })
+
+  await t.test('the editor\'s icon buttons and colour swatches have tooltips too', async () => {
+    await edit()
+    await tip('[data-tool="rect"]', 'Box')
+    await tip('[data-color="#e5322d"]', 'Red')
+    await page.locator('[data-act="cancel"]').click()
+    await page.locator('[data-gallery]').waitFor()
   })
 
   await t.test('a screenshot deleted while it is being edited is not brought back by Done: the person is told', async () => {

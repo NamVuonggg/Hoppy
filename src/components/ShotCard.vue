@@ -50,7 +50,7 @@ function save(): void {
 </script>
 
 <template>
-  <li class="grid gap-2.5 p-3 transition-colors duration-700" :class="fresh === shot.id ? 'bg-primary/10' : ''" :data-shot="shot.id">
+  <li class="grid gap-3.5 p-4 transition-colors duration-700" :class="fresh === shot.id ? 'bg-primary/10' : ''" :data-shot="shot.id">
     <img
       v-if="thumb"
       :src="thumb"
@@ -65,20 +65,22 @@ function save(): void {
       @dragstart="onDragStart"
       @dblclick="$emit('edit')"
     />
-    <div class="flex items-center gap-1">
-      <div class="grid min-w-0 flex-1 gap-0.5">
-        <p class="flex items-center gap-1.5 text-xs text-muted-foreground">
-          <span>{{ taken }}</span>
-          <span v-if="shot.original" class="rounded-full bg-primary/10 px-1.5 py-px text-[0.6875rem] font-medium text-primary" data-edited>{{ t('shot.edited') }}</span>
-        </p>
-        <p class="truncate text-xs text-muted-foreground">
-          {{ shot.width }} × {{ shot.height }} · {{ shot.host ? t('shot.from', { host: shot.host }) : t(`shot.sources.${shot.source}`) }}
-        </p>
+    <div class="grid gap-1">
+      <p class="flex items-center gap-2 text-xs text-muted-foreground">
+        <span>{{ taken }}</span>
+        <span v-if="shot.original" class="rounded-full bg-primary/10 px-2 py-px text-[0.6875rem] font-medium text-primary" data-edited>{{ t('shot.edited') }}</span>
+      </p>
+      <p class="truncate text-xs text-muted-foreground">
+        {{ shot.width }} × {{ shot.height }} · {{ shot.host ? t('shot.from', { host: shot.host }) : t(`shot.sources.${shot.source}`) }}
+      </p>
+    </div>
+    <div class="flex items-center gap-2">
+      <Button variant="secondary" class="flex-1" data-act="edit" @click="$emit('edit')"><BIcon name="pencil-square" />{{ t('shot.edit') }}</Button>
+      <div class="flex items-center gap-1">
+        <IconButton icon="copy" size="icon" :label="t('shot.copy')" data-act="copy" @click="copy" />
+        <IconButton icon="download" size="icon" :label="t('shot.save')" data-act="save" @click="save" />
+        <IconButton icon="trash3" size="icon" :label="t('shot.delete')" variant="destructive-ghost" data-act="delete" @click="confirming = true" />
       </div>
-      <Button size="sm" variant="secondary" data-act="edit" @click="$emit('edit')"><BIcon name="pencil-square" />{{ t('shot.edit') }}</Button>
-      <IconButton icon="copy" :label="t('shot.copy')" data-act="copy" @click="copy" />
-      <IconButton icon="download" :label="t('shot.save')" data-act="save" @click="save" />
-      <IconButton icon="trash3" :label="t('shot.delete')" variant="destructive-ghost" data-act="delete" @click="confirming = true" />
     </div>
     <ConfirmDialog v-model:open="confirming" :title="t('shot.deleteTitle')" :body="t('shot.deleteBody')" :confirm="t('shot.delete')" :cancel="t('shot.cancel')" @confirm="deleteShot(shot.id)" />
   </li>
