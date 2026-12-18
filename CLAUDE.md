@@ -13,7 +13,7 @@ transpiles `src/lib` for Node tests (so `src/lib` imports are relative, no `@/`)
 ## UI conventions
 
 - The page never scrolls (`html {overflow:hidden}`): the content scrolls in `main[data-scroll]`. Settings are
-  `SettingsGroup`s; lists are ONE bordered card with `divide-y`; results are toasts (`vue-sonner`), destructive actions
+  `SettingsGroup`s; lists are ONE bordered card with `divide-y` (Pomorio's Flat look (light and dark): `main.css` takes the edge off a `border bg-card` panel and the dividers right inside it); results are toasts (`vue-sonner`), destructive actions
   ask with an `AlertDialog` (`ConfirmDialog.vue`), icon-only buttons are `IconButton.vue` (tooltip + aria-label).
   Accent: Pomorio's green (`--primary: #16833f`).
 - Four languages: Vietnamese is the source (`src/i18n/vi.ts`), `en` / `ja` / `zh` are typed `satisfies typeof vi`. The panel
